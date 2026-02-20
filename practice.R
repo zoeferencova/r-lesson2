@@ -1,13 +1,13 @@
 ## https://opendata.chmi.cz/meteorology/climate/historical_csv/data/1hour/precipitation/2025/
 
 
-fls_url <- "https://opendata.chmi.cz/meteorology/climate/historical_csv/data/1hour/precipitation/2025/"
+## fls_url <- "https://opendata.chmi.cz/meteorology/climate/historical_csv/data/1hour/precipitation/2025/"
 
 ## could also use paste0(pth, fls[1]) to get absolute path
 ## don't use both paste0 and full.names
-dta <- read.table(file = fls[1], 
-                  sep=",",
-                  header=TRUE)
+##dta <- read.table(file = fls[1], 
+##                  sep=",",
+##                  header=TRUE)
 
 ## convert data types: STATION -> factor, ELEMENT -> factor, DT -> date
 dta$STATION <- as.factor(x = dta$STATION)
@@ -48,12 +48,23 @@ res <- res[grep(pattern = "\\.csv",
 
 test <- strsplit(x = res, 
                  split = '"')
+
 test[[1]][2]
 
 res_1 <- strsplit(x = res, 
                   split = '"')
 
-sapply(X = res_1,
-       FUN = "[[",
-       index = 2)
+fls <- sapply(X = res_1,
+         FUN = "[[",
+         index = 2)
+
+
+read.table(file = paste0(base_url, yr, "/", fls[42]), 
+           sep = ",", 
+           header = TRUE)
+
+## import all prec data for all available years
+## save it as an *.rds
+
+## loop through years on previous page, create list of years, then loop through those and get all links for each
 

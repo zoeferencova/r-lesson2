@@ -1,16 +1,7 @@
 ## https://opendata.chmi.cz/meteorology/climate/historical_csv/data/1hour/precipitation/2025/
 
-getwd()
 
-## main path
-pth <- "C:/Users/xferz003/Documents/r-lesson2/"
-
-## full names provides absolute path for use in read.table function
-fls <- list.files(path = pth, 
-                  pattern = ".csv",
-                  full.names = TRUE)
-
-fls
+fls_url <- "https://opendata.chmi.cz/meteorology/climate/historical_csv/data/1hour/precipitation/2025/"
 
 ## could also use paste0(pth, fls[1]) to get absolute path
 ## don't use both paste0 and full.names
@@ -29,9 +20,6 @@ dta$DT <- as.POSIXlt(x = gsub(pattern = "T|Z",
                               x = dta$DT), 
                      format = "%Y-%m-%d %H:%M ")
 
-## write R object to file, saving structure of file and maintaining data types
-saveRDS(object = dta,
-        file = paste(pth, "data_precipitation_1h.rds"))
 
 ## exploratory data analysis: explore data for inconsistencies
 summary(object = dta)
@@ -42,8 +30,30 @@ plot(x = dta$DT,
 
 # iqr, mean, sd, boxplot
 mean(x = dta$VALUE)
+mean(x = dta$VALUE[dta$VALUE > 0])
 
 ## precipitation is an intermittent process
 ## need to calculate from the non-zero values
 ## if 0 is included then it will be including all the times that it is not raining, which is incorrect
 sd(x = dta$VALUE)
+
+base_url = "https://opendata.chmi.cz/meteorology/climate/historical_csv/data/1hour/precipitation/"
+yr <- 2025
+
+res <- readLines(con = paste0(base_url, yr, "/"))
+
+# add \\ because regex ignores the dot in the pattern
+res <- res[grep(pattern = "\\.csv",
+                x = res)]
+
+test <- strsplit(x = res, 
+                 split = '"')
+test[[1]][2]
+
+res_1 <- strsplit(x = res, 
+                  split = '"')
+
+sapply(X = res_1,
+       FUN = "[[",
+       index = 2)
+
